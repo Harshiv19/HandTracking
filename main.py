@@ -22,6 +22,26 @@ def draw_landmarks(img, detection_results):
                                   mp_drawing_styles.get_default_hand_landmarks_style(),
                                   mp_drawing_styles.get_default_hand_connections_style()
                                 )
+
+        h, w, _ = img_copy.shape
+        xs = [lm.x * w for lm in hand_landmarks]
+        ys = [lm.y * h for lm in hand_landmarks]
+
+        pad = 20
+        x_min, x_max = int(min(xs)) - pad, int(max(xs)) + pad
+        y_min, y_max = int(min(ys)) - pad, int(max(ys)) + pad
+
+        cv2.rectangle(img_copy, (x_min, y_min), (x_max, y_max), (0, 255, 0), 2)
+
+
+        index_tip = hand_landmarks[8].y
+        index_pip = hand_landmarks[6].y
+        if index_tip < index_pip:
+            pyautogui.press("volumeup")
+        if index_tip > index_pip:
+            pyautogui.press("volumedown")
+
+
     return img_copy
 
 def detect_hands(image):
